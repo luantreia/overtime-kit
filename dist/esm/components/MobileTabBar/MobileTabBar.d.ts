@@ -32,7 +32,7 @@ export interface MobileTabBarProps {
     /** Desde dónde se oculta, que es donde el Navbar de la app muestra sus propios enlaces. */
     ocultarDesde?: 'md' | 'lg' | 'xl';
     /**
-     * Pendientes a marcar con un punto en «Más». Por defecto, la suma de los `badge` de `more`; se
+     * Pendientes a mostrar como número en un badge sobre «Más» (99+ si pasa de 99; 0 o ausente = nada). Por defecto, la suma de los `badge` de `more`; se
      * pasa explícito cuando lo pendiente no es un destino del panel (p. ej. vive en el dashboard).
      */
     pendientesMas?: number;

@@ -36,7 +36,7 @@ export interface MobileTabBarProps {
   /** Desde dónde se oculta, que es donde el Navbar de la app muestra sus propios enlaces. */
   ocultarDesde?: 'md' | 'lg' | 'xl';
   /**
-   * Pendientes a marcar con un punto en «Más». Por defecto, la suma de los `badge` de `more`; se
+   * Pendientes a mostrar como número en un badge sobre «Más» (99+ si pasa de 99; 0 o ausente = nada). Por defecto, la suma de los `badge` de `more`; se
    * pasa explícito cuando lo pendiente no es un destino del panel (p. ej. vive en el dashboard).
    */
   pendientesMas?: number;
@@ -173,8 +173,10 @@ export default function MobileTabBar({
             {pendientesEnMas > 0 && !abierto && (
               <span
                 aria-label={`${pendientesEnMas} solicitudes pendientes`}
-                className="absolute right-[calc(50%-1.1rem)] top-1.5 h-2 w-2 rounded-full bg-brand-600"
-              />
+                className="absolute right-[calc(50%-1.6rem)] top-1 inline-flex min-w-[1.1rem] items-center justify-center rounded-full bg-brand-600 px-1 text-[0.625rem] font-bold leading-4 text-white"
+              >
+                {pendientesEnMas > 99 ? '99+' : pendientesEnMas}
+              </span>
             )}
           </button>
         )}
