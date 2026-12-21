@@ -15,7 +15,7 @@ export function AuthError({ children }) {
     return (_jsx("p", { role: "alert", className: "rounded-lg bg-rose-500/20 px-3 py-2 text-sm text-rose-100", children: children }));
 }
 export function AuthSubmit({ loading, children, cargando }) {
-    return (_jsx("button", { type: "submit", disabled: loading, className: "w-full rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-500/50 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:bg-brand-300", children: loading ? cargando : children }));
+    return (_jsx("button", { type: "submit", disabled: loading, className: "min-h-11 w-full rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-500/50 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:bg-brand-300", children: loading ? cargando : children }));
 }
 const mensajeDe = (err, porDefecto) => (err === null || err === void 0 ? void 0 : err.message) || porDefecto;
 /**

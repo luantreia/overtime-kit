@@ -134,6 +134,13 @@ const Overlay = ({ isOpen, onClose, children, presentacion = 'modal', size = 'md
             'mt-auto w-full rounded-t-2xl max-h-[92dvh]',
             'pb-[env(safe-area-inset-bottom)]',
         ].join(' '),
+        // Hoja en móvil (ancla abajo, esquinas redondeadas arriba, scroll interno y área segura);
+        // desde sm, diálogo centrado con el mismo ancho que `md`.
+        sheet: [
+            'mt-auto w-full rounded-t-2xl max-h-[85dvh]',
+            'pb-[env(safe-area-inset-bottom)]',
+            'sm:mt-auto sm:m-auto sm:max-h-[90dvh] sm:max-w-lg sm:rounded-2xl sm:pb-0',
+        ].join(' '),
         confirmacion: 'm-auto w-full max-w-sm rounded-2xl mx-4',
     };
     const contenedorClasses = [
@@ -153,6 +160,7 @@ const Overlay = ({ isOpen, onClose, children, presentacion = 'modal', size = 'md
         modal: 'items-center justify-center p-0 boxed:p-4',
         panel: 'items-stretch justify-end p-0',
         hoja: 'items-end justify-center p-0',
+        sheet: 'items-end justify-center p-0 sm:items-center sm:p-4',
         confirmacion: 'items-center justify-center p-4',
     };
     const backdropClasses = [
@@ -193,7 +201,7 @@ const Overlay = ({ isOpen, onClose, children, presentacion = 'modal', size = 'md
         if (closeOnBackdrop && e.target === e.currentTarget)
             onClose();
     };
-    return createPortal(_jsx("div", { className: backdropClasses, style: { zIndex }, onClick: alClickearFondo, children: _jsxs("div", { className: contenedorClasses, role: "dialog", "aria-modal": "true", "aria-labelledby": title ? `overlay-${idBase}-title` : undefined, "aria-describedby": subtitle ? `overlay-${idBase}-subtitle` : undefined, tabIndex: -1, ref: contenedorRef, ...props, children: [presentacion === 'hoja' && (_jsx("div", { "aria-hidden": true, className: "mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" })), (title || subtitle) && (_jsxs("div", { className: encabezadoClasses, children: [title && (_jsx("h3", { id: `overlay-${idBase}-title`, className: "text-lg font-semibold text-slate-900 dark:text-white", children: title })), subtitle && (_jsx("p", { id: `overlay-${idBase}-subtitle`, className: "mt-1 text-sm text-slate-600 dark:text-slate-400", children: subtitle }))] })), _jsx("div", { className: cuerpoClasses, children: children }), footer && _jsx("div", { className: pieClasses, children: footer }), conBotonCerrar && (_jsx("button", { type: "button", onClick: onClose, className: "absolute right-2 top-[calc(env(safe-area-inset-top)+0.5rem)] flex h-11 w-11\n                       items-center justify-center rounded-lg text-slate-400 transition-colors\n                       [touch-action:manipulation] hover:bg-slate-100 hover:text-slate-600\n                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50\n                       dark:text-slate-500 dark:hover:bg-slate-700 dark:hover:text-slate-300\n                       boxed:top-2", "aria-label": "Cerrar", children: _jsx("svg", { className: "h-6 w-6", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: _jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M6 18L18 6M6 6l12 12" }) }) }))] }) }), document.body);
+    return createPortal(_jsx("div", { className: backdropClasses, style: { zIndex }, onClick: alClickearFondo, children: _jsxs("div", { className: contenedorClasses, role: "dialog", "aria-modal": "true", "aria-labelledby": title ? `overlay-${idBase}-title` : undefined, "aria-describedby": subtitle ? `overlay-${idBase}-subtitle` : undefined, tabIndex: -1, ref: contenedorRef, ...props, children: [presentacion === 'hoja' && (_jsx("div", { "aria-hidden": true, className: "mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" })), presentacion === 'sheet' && (_jsx("div", { "aria-hidden": true, className: "mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-slate-300 sm:hidden dark:bg-slate-600" })), (title || subtitle) && (_jsxs("div", { className: encabezadoClasses, children: [title && (_jsx("h3", { id: `overlay-${idBase}-title`, className: "text-lg font-semibold text-slate-900 dark:text-white", children: title })), subtitle && (_jsx("p", { id: `overlay-${idBase}-subtitle`, className: "mt-1 text-sm text-slate-600 dark:text-slate-400", children: subtitle }))] })), _jsx("div", { className: cuerpoClasses, children: children }), footer && _jsx("div", { className: pieClasses, children: footer }), conBotonCerrar && (_jsx("button", { type: "button", onClick: onClose, className: "absolute right-2 top-[calc(env(safe-area-inset-top)+0.5rem)] flex h-11 w-11\n                       items-center justify-center rounded-lg text-slate-400 transition-colors\n                       [touch-action:manipulation] hover:bg-slate-100 hover:text-slate-600\n                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50\n                       dark:text-slate-500 dark:hover:bg-slate-700 dark:hover:text-slate-300\n                       boxed:top-2", "aria-label": "Cerrar", children: _jsx("svg", { className: "h-6 w-6", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: _jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M6 18L18 6M6 6l12 12" }) }) }))] }) }), document.body);
 };
 export default Overlay;
 //# sourceMappingURL=Overlay.js.map

@@ -57,10 +57,11 @@ const Select: React.FC<SelectProps> = ({
     success: 'border-green-300 focus:border-green-500 focus:ring-green-500 dark:border-green-600 dark:focus:border-green-400'
   };
 
+  // Mismo criterio que Input: 16px en móvil para que iOS no haga zoom, y 44px de alto mínimo.
   const sizes: Record<SelectSize, string> = {
-    sm: 'px-3 py-2 text-sm',
-    md: 'px-4 py-2.5 text-sm',
-    lg: 'px-4 py-3 text-base'
+    sm: 'min-h-11 px-3 py-2 text-base sm:text-sm',
+    md: 'min-h-11 px-4 py-2.5 text-base sm:text-sm',
+    lg: 'min-h-11 px-4 py-3 text-base'
   };
 
   const selectClasses = [

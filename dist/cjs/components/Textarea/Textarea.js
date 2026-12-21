@@ -14,9 +14,11 @@ const Textarea = (0, react_1.forwardRef)(({ label, error, helperText, variant = 
         error: 'border-red-300 focus:border-red-500 focus:ring-red-500 dark:border-red-600 dark:focus:border-red-400',
         success: 'border-green-300 focus:border-green-500 focus:ring-green-500 dark:border-green-600 dark:focus:border-green-400'
     };
+    // 16px en móvil (sin zoom en iOS) y 14px desde sm, igual que Input.
     const textareaClasses = [
         baseClasses,
         variants[error ? 'error' : variant],
+        'min-h-11 text-base sm:text-sm',
         className
     ].filter(Boolean).join(' ');
     const containerClasses = [

@@ -44,7 +44,7 @@ export const ToastProvider = ({ children }) => {
         return id;
     }, [removeToast]);
     const value = useMemo(() => ({ addToast, removeToast }), [addToast, removeToast]);
-    return (_jsxs(ToastContext.Provider, { value: value, children: [children, _jsx("div", { className: "pointer-events-none fixed inset-x-4 bottom-4 z-[100] flex flex-col gap-2 sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-4 sm:w-96 sm:max-w-[calc(100%-2rem)]", children: toasts.map((t) => {
+    return (_jsxs(ToastContext.Provider, { value: value, children: [children, _jsx("div", { className: "pointer-events-none fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[100] flex flex-col gap-2 sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-4 sm:w-96 sm:max-w-[calc(100%-2rem)]", children: toasts.map((t) => {
                     var _a;
                     const e = (_a = ESTILO[t.type]) !== null && _a !== void 0 ? _a : ESTILO.info;
                     const Icono = e.icono;

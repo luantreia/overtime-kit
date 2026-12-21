@@ -38,9 +38,11 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>(({
     success: 'border-green-300 focus:border-green-500 focus:ring-green-500 dark:border-green-600 dark:focus:border-green-400'
   };
 
+  // 16px en móvil (sin zoom en iOS) y 14px desde sm, igual que Input.
   const textareaClasses = [
     baseClasses,
     variants[error ? 'error' : variant],
+    'min-h-11 text-base sm:text-sm',
     className
   ].filter(Boolean).join(' ');
 

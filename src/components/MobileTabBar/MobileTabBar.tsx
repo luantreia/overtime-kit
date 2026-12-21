@@ -80,7 +80,7 @@ export default function MobileTabBar({
   useEffect(() => setAbierto(false), [currentPath]);
 
   const claseTab = (activa: boolean) =>
-    `relative flex min-h-[3.25rem] flex-1 flex-col items-center justify-center gap-0.5 text-2xs font-bold [touch-action:manipulation] ${
+    `relative flex min-h-[3.25rem] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[0.625rem] font-bold [touch-action:manipulation] ${
       activa ? 'text-brand-600' : 'text-muted'
     }`;
 
@@ -149,7 +149,7 @@ export default function MobileTabBar({
               <span aria-hidden className="flex h-6 items-center text-lg leading-none [&>svg]:h-6 [&>svg]:w-6">
                 {tab.icon}
               </span>
-              {tab.label}
+              <span className="block max-w-full truncate">{tab.label}</span>
               {tab.badge ? (
                 <span className="absolute right-[calc(50%-1.1rem)] top-1.5 h-2 w-2 rounded-full bg-brand-600" />
               ) : null}

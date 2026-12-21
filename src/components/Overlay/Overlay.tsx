@@ -11,12 +11,15 @@ export type OverlaySize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
  * - `modal`        diálogo centrado. El caso general.
  * - `panel`        panel lateral (drawer). Para gestión larga sin perder de vista el listado de
  *                  atrás: inscribir equipos, editar una plantilla.
- * - `hoja`         hoja inferior (bottom sheet). La forma correcta en teléfono, que es donde se
- *                  usa Overtime-Partido al costado de la cancha.
+ * - `hoja`         hoja inferior (bottom sheet) en todos los anchos. La forma correcta en teléfono,
+ *                  que es donde se usa Overtime-Partido al costado de la cancha.
+ * - `sheet`        hoja inferior sólo en pantallas chicas (menos de `sm`); desde `sm` se ve como
+ *                  un modal centrado. Para acciones de teléfono que en escritorio son diálogos
+ *                  (rechazar con motivo, por ejemplo). Opt-in: el default sigue siendo `modal`.
  * - `confirmacion` diálogo chico centrado, sin scroll y sin botón de cerrar en la esquina: la
  *                  salida son los botones del pie, para que no se cierre sin decidir.
  */
-export type OverlayPresentacion = 'modal' | 'panel' | 'hoja' | 'confirmacion';
+export type OverlayPresentacion = 'modal' | 'panel' | 'hoja' | 'sheet' | 'confirmacion';
 
 export interface OverlayProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
   isOpen: boolean;
@@ -200,6 +203,13 @@ const Overlay = ({
       'mt-auto w-full rounded-t-2xl max-h-[92dvh]',
       'pb-[env(safe-area-inset-bottom)]',
     ].join(' '),
+    // Hoja en móvil (ancla abajo, esquinas redondeadas arriba, scroll interno y área segura);
+    // desde sm, diálogo centrado con el mismo ancho que `md`.
+    sheet: [
+      'mt-auto w-full rounded-t-2xl max-h-[85dvh]',
+      'pb-[env(safe-area-inset-bottom)]',
+      'sm:mt-auto sm:m-auto sm:max-h-[90dvh] sm:max-w-lg sm:rounded-2xl sm:pb-0',
+    ].join(' '),
     confirmacion: 'm-auto w-full max-w-sm rounded-2xl mx-4',
   };
 
@@ -221,6 +231,7 @@ const Overlay = ({
     modal: 'items-center justify-center p-0 boxed:p-4',
     panel: 'items-stretch justify-end p-0',
     hoja: 'items-end justify-center p-0',
+    sheet: 'items-end justify-center p-0 sm:items-center sm:p-4',
     confirmacion: 'items-center justify-center p-4',
   };
 
@@ -280,6 +291,9 @@ const Overlay = ({
       >
         {presentacion === 'hoja' && (
           <div aria-hidden className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" />
+        )}
+        {presentacion === 'sheet' && (
+          <div aria-hidden className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-slate-300 sm:hidden dark:bg-slate-600" />
         )}
 
         {(title || subtitle) && (

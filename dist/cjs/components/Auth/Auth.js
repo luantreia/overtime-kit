@@ -21,7 +21,7 @@ function AuthError({ children }) {
 }
 exports.AuthError = AuthError;
 function AuthSubmit({ loading, children, cargando }) {
-    return ((0, jsx_runtime_1.jsx)("button", { type: "submit", disabled: loading, className: "w-full rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-500/50 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:bg-brand-300", children: loading ? cargando : children }));
+    return ((0, jsx_runtime_1.jsx)("button", { type: "submit", disabled: loading, className: "min-h-11 w-full rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-500/50 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:bg-brand-300", children: loading ? cargando : children }));
 }
 exports.AuthSubmit = AuthSubmit;
 const mensajeDe = (err, porDefecto) => (err === null || err === void 0 ? void 0 : err.message) || porDefecto;

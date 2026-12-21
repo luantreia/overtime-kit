@@ -6,12 +6,15 @@ export type OverlaySize = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
  * - `modal`        diálogo centrado. El caso general.
  * - `panel`        panel lateral (drawer). Para gestión larga sin perder de vista el listado de
  *                  atrás: inscribir equipos, editar una plantilla.
- * - `hoja`         hoja inferior (bottom sheet). La forma correcta en teléfono, que es donde se
- *                  usa Overtime-Partido al costado de la cancha.
+ * - `hoja`         hoja inferior (bottom sheet) en todos los anchos. La forma correcta en teléfono,
+ *                  que es donde se usa Overtime-Partido al costado de la cancha.
+ * - `sheet`        hoja inferior sólo en pantallas chicas (menos de `sm`); desde `sm` se ve como
+ *                  un modal centrado. Para acciones de teléfono que en escritorio son diálogos
+ *                  (rechazar con motivo, por ejemplo). Opt-in: el default sigue siendo `modal`.
  * - `confirmacion` diálogo chico centrado, sin scroll y sin botón de cerrar en la esquina: la
  *                  salida son los botones del pie, para que no se cierre sin decidir.
  */
-export type OverlayPresentacion = 'modal' | 'panel' | 'hoja' | 'confirmacion';
+export type OverlayPresentacion = 'modal' | 'panel' | 'hoja' | 'sheet' | 'confirmacion';
 export interface OverlayProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
     isOpen: boolean;
     onClose: () => void;

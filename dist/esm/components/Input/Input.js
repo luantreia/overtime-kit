@@ -12,10 +12,12 @@ const Input = forwardRef(({ label, error, helperText, variant = 'default', size 
         error: 'border-red-300 focus:border-red-500 focus:ring-red-500 dark:border-red-600 dark:focus:border-red-400',
         success: 'border-green-300 focus:border-green-500 focus:ring-green-500 dark:border-green-600 dark:focus:border-green-400'
     };
+    // En móvil el texto va a 16px: iOS Safari hace zoom al enfocar cualquier campo con menos, y el
+    // zoom no se deshace solo. `min-h-11` (44px) es el mínimo táctil.
     const sizes = {
-        sm: 'px-3 py-2 text-sm',
-        md: 'px-4 py-2.5 text-sm',
-        lg: 'px-4 py-3 text-base'
+        sm: 'min-h-11 px-3 py-2 text-base sm:text-sm',
+        md: 'min-h-11 px-4 py-2.5 text-base sm:text-sm',
+        lg: 'min-h-11 px-4 py-3 text-base'
     };
     const inputClasses = [
         baseClasses,

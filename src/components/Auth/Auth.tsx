@@ -85,7 +85,7 @@ export function AuthSubmit({ loading, children, cargando }: { loading: boolean; 
     <button
       type="submit"
       disabled={loading}
-      className="w-full rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-500/50 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:bg-brand-300"
+      className="min-h-11 w-full rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-500/50 transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:bg-brand-300"
     >
       {loading ? cargando : children}
     </button>
