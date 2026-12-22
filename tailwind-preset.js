@@ -24,6 +24,11 @@
  * El `content` del preset NO se hereda solo: Tailwind reemplaza `content`, no lo fusiona. Por eso
  * hay que expandirlo a mano como en el ejemplo.
  */
+/**
+ * Densidad: NO se achica globalmente (tamaño base, spacing, bordes). Se probó en overtime-studio
+ * (2026-12-22) y rompía pantallas ya ajustadas a mano, como la home de Public. Si una pantalla
+ * necesita entrar en una sola vista, se compacta esa pantalla, no el preset.
+ */
 module.exports = {
   /**
    * Modo oscuro sólo cuando la app lo pide (clase `dark` en <html>), nunca por el tema del SO.
@@ -55,8 +60,7 @@ module.exports = {
        * el look de etiqueta; por debajo de esto, sólo decoración.
        */
       fontSize: {
-        '2xs': ['11px', { lineHeight: '16px' }],
-      },
+        '2xs': ['11px', { lineHeight: '16px' }],      },
       colors: {
         /**
          * Gris para texto secundario sobre fondo claro. Es slate-500: 4,8:1 sobre blanco y 4,6:1
@@ -67,16 +71,17 @@ module.exports = {
          */
         muted: '#64748b',
         brand: {
-          50: '#f5f7ff',
-          100: '#ebefff',
-          200: '#d6deff',
-          300: '#b0bfff',
-          400: '#7a90ff',
-          500: '#3b5dff',
-          600: '#2b45db',
-          700: '#2135ab',
-          800: '#1f3188',
-          900: '#1f2c6d',
+          // Ajustada en overtime-studio (2026-12-22): un poco más saturada y profunda.
+          50: '#f4f6ff',
+          100: '#eaedff',
+          200: '#d0d8ff',
+          300: '#a9b7ff',
+          400: '#748bff',
+          500: '#294cff',
+          600: '#2341d9',
+          700: '#1d35b3',
+          800: '#182c94',
+          900: '#122273',
         },
       },
     },
