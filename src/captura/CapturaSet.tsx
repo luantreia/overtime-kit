@@ -51,6 +51,10 @@ export interface CapturaSetProps {
 const COLORES = ['bg-sky-500', 'bg-amber-500'];
 const TEXTO = ['text-sky-700', 'text-amber-700'];
 
+// En el celular o la tablet los outs se marcan en pleno punto: 44px para el dedo. Con mouse sigue compacto.
+const TACTIL = '[@media(pointer:coarse)]:min-h-11';
+const TACTIL_CUADRADO = `${TACTIL} [@media(pointer:coarse)]:min-w-11`;
+
 const etiquetaJugador = (j?: JugadorCaptura) => (j ? `${j.numero != null ? `#${j.numero} ` : ''}${j.nombre}` : '¿?');
 
 function useCronometro() {
@@ -86,6 +90,10 @@ const CapturaSet: React.FC<CapturaSetProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
   const [pendiente, setPendiente] = useState<{ jugador: string; equipo: string; motivo: MotivoOut; t: number } | null>(null);
+  const pregunta = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (pendiente) pregunta.current?.focus({ preventScroll: true });
+  }, [pendiente]);
   const [editandoAlineacion, setEditandoAlineacion] = useState(false);
   const [borradorAlineacion, setBorradorAlineacion] = useState<Set<string>>(new Set());
   /** Editor en línea del tiempo del set (inicio y duración en m:ss). null = cerrado. */
@@ -241,16 +249,16 @@ const CapturaSet: React.FC<CapturaSetProps> = ({
                 {crono.corriendo ? '⏸' : '▶'} {formatearSegundos(crono.valor())}
               </button>
             )}
-            <button type="button" disabled={guardando} onClick={() => void marcarTiempo('desde')} className="rounded bg-slate-800 px-2 py-1 font-semibold text-white hover:bg-slate-700 disabled:opacity-50">
+            <button type="button" disabled={guardando} onClick={() => void marcarTiempo('desde')} className={`rounded bg-slate-800 px-2 py-1 font-semibold text-white hover:bg-slate-700 disabled:opacity-50 ${TACTIL}`}>
               Empieza acá
             </button>
-            <button type="button" disabled={guardando} onClick={() => void marcarTiempo('hasta')} className="rounded bg-slate-800 px-2 py-1 font-semibold text-white hover:bg-slate-700 disabled:opacity-50">
+            <button type="button" disabled={guardando} onClick={() => void marcarTiempo('hasta')} className={`rounded bg-slate-800 px-2 py-1 font-semibold text-white hover:bg-slate-700 disabled:opacity-50 ${TACTIL}`}>
               Termina acá
             </button>
             {!editTiempo && (
               <button
                 type="button"
-                className="rounded px-2 py-1 text-brand-700 hover:underline"
+                className={`rounded px-2 py-1 text-brand-700 hover:underline ${TACTIL}`}
                 onClick={() =>
                   setEditTiempo({
                     desde: formatearSegundos(tiempo?.desde ?? inicio),
@@ -334,7 +342,7 @@ const CapturaSet: React.FC<CapturaSetProps> = ({
                           else n.add(j.id);
                           return n;
                         })}
-                        className={`rounded-full border px-2 py-0.5 ${sel ? 'border-transparent bg-slate-800 text-white' : 'border-slate-300 hover:bg-slate-50'}`}
+                        className={`rounded-full border px-2 py-0.5 ${TACTIL} ${sel ? 'border-transparent bg-slate-800 text-white' : 'border-slate-300 hover:bg-slate-50'}`}
                       >
                         {etiquetaJugador(j)}
                       </button>
@@ -348,11 +356,11 @@ const CapturaSet: React.FC<CapturaSetProps> = ({
             ))}
           </div>
           <div className="mt-3 flex gap-2">
-            <button type="button" onClick={guardarAlineacion} disabled={guardando} className="rounded bg-brand-600 px-3 py-1.5 font-semibold text-white hover:bg-brand-700 disabled:opacity-50">
+            <button type="button" onClick={guardarAlineacion} disabled={guardando} className={`rounded bg-brand-600 px-3 py-1.5 font-semibold text-white hover:bg-brand-700 disabled:opacity-50 ${TACTIL}`}>
               Guardar alineación
             </button>
             {estado.alineacionCargada && (
-              <button type="button" onClick={() => setEditandoAlineacion(false)} className="rounded px-3 py-1.5 hover:bg-slate-100">Cancelar</button>
+              <button type="button" onClick={() => setEditandoAlineacion(false)} className={`rounded px-3 py-1.5 hover:bg-slate-100 ${TACTIL}`}>Cancelar</button>
             )}
           </div>
           {!estado.alineacionCargada && (
@@ -388,7 +396,7 @@ const CapturaSet: React.FC<CapturaSetProps> = ({
                           onClick={() => marcarOut(f.id, eq.id, m.id)}
                           title={`Out por ${m.label}`}
                           aria-label={`${etiquetaJugador(j)}: out por ${m.label}`}
-                          className="w-7 rounded bg-red-50 py-0.5 text-2xs font-bold text-red-700 hover:bg-red-100 disabled:opacity-50"
+                          className={`w-7 rounded bg-red-50 py-0.5 text-2xs font-bold text-red-700 hover:bg-red-100 disabled:opacity-50 ${TACTIL_CUADRADO}`}
                         >
                           {m.atajo}
                         </button>
@@ -398,7 +406,7 @@ const CapturaSet: React.FC<CapturaSetProps> = ({
                           type="button"
                           disabled={guardando}
                           onClick={() => void reingreso(f.id, eq.id)}
-                          className={`rounded px-2 py-0.5 text-2xs font-semibold ${sugerido === f.id ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}
+                          className={`rounded px-2 py-0.5 text-2xs font-semibold ${TACTIL_CUADRADO} ${sugerido === f.id ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}`}
                           title={sugerido === f.id ? 'Le toca volver por el último catch' : 'Vuelve a la cancha'}
                         >
                           Vuelve
@@ -414,24 +422,24 @@ const CapturaSet: React.FC<CapturaSetProps> = ({
       </section>
 
       {!soloLectura && estado.alineacionCargada && (
-        <button type="button" onClick={abrirAlineacion} className="text-xs text-brand-700 hover:underline">Editar alineación</button>
+        <button type="button" onClick={abrirAlineacion} className={`text-xs text-brand-700 hover:underline ${TACTIL}`}>Editar alineación</button>
       )}
 
-      {/* ¿Quién lo sacó? */}
+      {/* ¿Quién lo sacó? Pegada al borde de abajo: el out no se guarda hasta responder, así que no puede quedar fuera de la vista. */}
       {pendiente && (
-        <section className="rounded-lg border-2 border-red-300 bg-red-50 p-3" role="dialog" aria-label="Quién lo sacó">
+        <section ref={pregunta} tabIndex={-1} className="sticky bottom-0 z-10 rounded-lg border-2 border-red-300 bg-red-50 p-3 shadow-lg focus:outline-none" role="dialog" aria-label="Quién lo sacó">
           <p className="mb-2 font-semibold">
             {pendiente.motivo === 'hit' ? '¿Quién tiró?' : '¿Quién atajó?'}{' '}
             <span className="font-normal text-muted">({etiquetaJugador(porId.get(pendiente.jugador))} · {formatearSegundos(pendiente.t)})</span>
           </p>
           <div className="flex flex-wrap gap-1">
             {filas.filter((f) => f.lado !== pendiente.equipo && estaVivo(f, pendiente.t)).map((f) => (
-              <button key={f.id} type="button" onClick={() => confirmarPor(f.id)} className="rounded-full border border-slate-300 bg-white px-2 py-0.5 hover:bg-slate-50">
+              <button key={f.id} type="button" onClick={() => confirmarPor(f.id)} className={`rounded-full border border-slate-300 bg-white px-2 py-0.5 hover:bg-slate-50 ${TACTIL}`}>
                 {etiquetaJugador(porId.get(f.id))}
               </button>
             ))}
-            <button type="button" onClick={() => confirmarPor(null)} className="rounded-full px-2 py-0.5 text-muted hover:bg-white">No sé</button>
-            <button type="button" onClick={() => setPendiente(null)} className="rounded-full px-2 py-0.5 text-red-700 hover:bg-white">Cancelar</button>
+            <button type="button" onClick={() => confirmarPor(null)} className={`rounded-full px-2 py-0.5 text-muted hover:bg-white ${TACTIL}`}>No sé</button>
+            <button type="button" onClick={() => setPendiente(null)} className={`rounded-full px-2 py-0.5 text-red-700 hover:bg-white ${TACTIL}`}>Cancelar</button>
           </div>
         </section>
       )}
@@ -521,7 +529,7 @@ const CapturaSet: React.FC<CapturaSetProps> = ({
                   </button>
                 )}
                 {!soloLectura && (
-                  <button type="button" aria-label="Borrar marca" onClick={() => void correr(() => api.borrarEvento(e._id))} className="text-muted hover:text-red-700">✕</button>
+                  <button type="button" aria-label="Borrar marca" onClick={() => void correr(() => api.borrarEvento(e._id))} className={`text-muted hover:text-red-700 ${TACTIL_CUADRADO}`}>✕</button>
                 )}
               </li>
             ))}
@@ -574,7 +582,7 @@ const GanadorSugerido: React.FC<{
               type="button"
               disabled={guardando}
               onClick={() => onAplicar(s.ganador as 'local' | 'visitante')}
-              className="rounded-md bg-amber-600 px-2 py-1 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
+              className={`rounded-md bg-amber-600 px-2 py-1 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-50 ${TACTIL}`}
             >
               Marcar ganador a {nombre}
             </button>
